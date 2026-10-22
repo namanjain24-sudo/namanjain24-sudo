@@ -115,19 +115,20 @@ Active contributor across the Apache Foundation and other projects — merged an
 
 | Project | Contributions |
 |---|---|
-| [Apache DataFusion](https://github.com/apache/datafusion) — Rust query engine | **7 merged**, 7 in review · Substrait query-plan serialization — output types for aggregate/window functions, DISTINCT arity, grouping-set indexes, LIKE encoding, intersection nullability — plus an overflow fix in vector functions |
-| [Apache Airflow](https://github.com/apache/airflow) — workflow orchestration | **4 merged**, 4 in review · scheduler and task-SDK fixes (a task wrongly reported SUCCESS after SIGTERM, mapped-task state reset), Google provider fixes (deferred EKS-cluster-deletion logging, `OperationHelper` test coverage) |
-| [RUXAILAB](https://github.com/ruxailab/RUXAILAB) | **3 merged**, 2 in review · auth redirect for signed-out visitors, locale-aware i18n date formatting, a cross-client email-rendering fix; in review: an RBAC read check and a DOMPurify XSS fix |
-| [Kolibri](https://github.com/learningequality/kolibri) — Learning Equality | **2 merged**, 1 in review · fixed a crash on resources with more than one learning activity, surfaced every activity on coach lesson cards |
+| [Apache DataFusion](https://github.com/apache/datafusion) — Rust query engine | **11 merged**, 3 in review · Substrait query-plan serialization (output types on aggregate and window functions, LIKE encoding, CASE equality conditions, intersection nullability), decorrelation of grouping sets with correlated filters, DISTINCT aggregate arity, `date_trunc` on scalar timestamps, overflow and underflow in vector functions, and CI wiring for the Substrait check job |
+| [Apache Airflow](https://github.com/apache/airflow) — workflow orchestration | **4 merged**, 6 in review · stopped the FAB app being rebuilt on every users/roles API call, fixed `SFTPHookAsync` letting a connection's `known_hosts` override an explicit path, deferred EKS-cluster-deletion logging, Google `OperationHelper` test coverage; in review: failing a task whose `execute` is interrupted by SIGTERM, scheduler session handling for executor events, rendered template fields for start-from-trigger tasks |
+| [RUXAILAB](https://github.com/ruxailab/RUXAILAB) | **6 merged**, 1 in review · DOMPurify sanitisation of rich-text `v-html` sinks, an RBAC read check on analytics subcollections, auth redirect for signed-out visitors, locale-aware i18n date formatting, a cross-client email-rendering fix, a dead-route fix in heuristic analytics |
+| [Kolibri](https://github.com/learningequality/kolibri) — Learning Equality | **3 merged**, 2 in review · fixed a crash on resources with more than one learning activity, surfaced every activity on coach lesson cards, accepted `Content-Range` responses with an unknown total length |
 | [AsyncAPI](https://github.com/asyncapi) | **2 merged** · made the Case Studies page table mobile-responsive, cleaned up every stale link in `CONTRIBUTING.md` |
+| [Tin](https://github.com/tin-computer/tin) — open-source marketing system | **1 merged** · an outreach speaking-shortlist workflow package |
 
-**18 merged pull requests** across 5 organizations, 14 more in review. [Full history →](https://github.com/search?q=author%3Anamanjain24-sudo+is%3Apr&type=pullrequests)
+**27 merged pull requests** across 6 organizations, 12 more in review. [Full history →](https://github.com/search?q=author%3Anamanjain24-sudo+is%3Apr&type=pullrequests)
 
 ---
 
 ## Stack
 
-**Languages** &nbsp;JavaScript · TypeScript · Python
+**Languages** &nbsp;JavaScript · TypeScript · Python · Rust (DataFusion contributions)
 
 **AI / ML** &nbsp;LLMs · RAG · prompt engineering · vector databases · PyTorch · eval harnesses and grounding checks
 
