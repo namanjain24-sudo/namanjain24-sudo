@@ -54,6 +54,18 @@ Groq Whisper v3-turbo for transcription · `gpt-oss-120b` for extraction · sher
 
 `Python` `FastAPI` `Pydantic` `Qdrant` `Playwright` · MIT
 
+### [Gauntlet](https://github.com/namanjain24-sudo/gauntlet) — does a prompt-injection defense survive attacks it has never seen?
+
+Most detectors report 99% on the distribution they trained on. Gauntlet holds whole attack families out of training, evolves new attacks with a 21-operator mutation search gated by a victim oracle, and then checks the result against 662 real human-written injections. Five defenders benchmarked at 3 seeds each; plug your own detector in over HTTP with `bench`. Runs on a laptop CPU, no API keys. The finding: canonicalisation plus sentence windowing took real-data AUC from 0.56 to 0.81, and swapping TF-IDF for a fine-tuned transformer did not.
+
+`Python` `scikit-learn` `PyTorch (optional)` · 63 tests, CI on 3.11 and 3.13
+
+### [Hindsight](https://github.com/namanjain24-sudo/hindsight) — financial news intelligence that grades itself
+
+Ingests 14 live free sources (RSS, GDELT, regulators), dedupes them into events, scores market impact with grounded LLM analysis, and **seals each directional call before the outcome exists**, so accuracy is measured against real price moves rather than asserted. Every claim traces back to a source URL. Read-only FastAPI API, a six-view Next.js frontend, and scheduled recording through GitHub Actions.
+
+`Python` `FastAPI` `Next.js` `uv` · 287 tests
+
 ---
 
 ## Selected work
@@ -62,6 +74,16 @@ Groq Whisper v3-turbo for transcription · `gpt-oss-120b` for extraction · sher
 Drag blocks onto a canvas, style them in an inspector, and export a real, dependency-free site as HTML or React. Built as a full editor rather than a demo: 46 blocks, 24 starter templates, responsive breakpoints, reusable components, undo/redo, a command palette, accounts, one-click publishing, and form submissions collected in a real backend.
 
 `React` `TypeScript` `Vite` · MIT
+
+### [Witness](https://github.com/namanjain24-sudo/witness) — bug report in, verified reproduction out
+Takes a vague, human-written bug report and drives a real browser to reproduce it, claiming CONFIRMED only after deterministic checks trip on three clean re-runs. Precision is gated at 100% in the eval harness; recall is reported honestly. Ships with Kirana Cart, a storefront seeded with 22 bugs and 3 decoys, and a lint that fails the build if a model import appears anywhere near the oracles.
+
+`TypeScript` `Playwright` `Vite`
+
+### [ClipStudio](https://github.com/namanjain24-sudo/clipstudio) — a video editor that runs entirely in the browser
+Multi-track timeline, eased keyframes on any transform, chroma key with spill control, colour grading, transitions, an offline audio mixdown and a real MP4 encoded on your machine through WebCodecs. Captions are transcribed locally with Whisper via transformers.js, so the media never leaves the tab. Accounts, saved projects, and shareable watch pages with comments.
+
+`Next.js` `React` `TypeScript` `WebCodecs` `Prisma`
 
 ### [ArchForge](https://github.com/namanjain24-sudo/archforge) — plain English → production system architecture
 [**archforge.vercel.app**](https://archforge.vercel.app) · live
@@ -89,14 +111,17 @@ Multi-provider email delivery across AWS SES, SMTP and SendGrid, written to make
 
 ## Open source
 
-Contributions to projects I don't own — all verifiable:
+Active contributor across the Apache Foundation and other projects — merged and in-review, all verifiable via GitHub.
 
-| PR | Project | Status |
-|---|---|---|
-| [asyncapi/website#4403](https://github.com/asyncapi/website/pull/4403) | Made the Case Studies table responsive on mobile | **Merged** |
-| [asyncapi/.github#358](https://github.com/asyncapi/.github/pull/358) | Fixed every stale link in `CONTRIBUTING.md` | **Merged** |
-| [ruxailab/RUXAILAB#2346](https://github.com/ruxailab/RUXAILAB/pull/2346) | Scoped the "Remember me" opt-out to the browser session | Open |
-| [ruxailab/RUXAILAB#2348](https://github.com/ruxailab/RUXAILAB/pull/2348) | Send signed-out visitors to sign-in before a study | Open |
+| Project | Contributions |
+|---|---|
+| [Apache DataFusion](https://github.com/apache/datafusion) — Rust query engine | **7 merged**, 7 in review · Substrait query-plan serialization — output types for aggregate/window functions, DISTINCT arity, grouping-set indexes, LIKE encoding, intersection nullability — plus an overflow fix in vector functions |
+| [Apache Airflow](https://github.com/apache/airflow) — workflow orchestration | **4 merged**, 4 in review · scheduler and task-SDK fixes (a task wrongly reported SUCCESS after SIGTERM, mapped-task state reset), Google provider fixes (deferred EKS-cluster-deletion logging, `OperationHelper` test coverage) |
+| [RUXAILAB](https://github.com/ruxailab/RUXAILAB) | **3 merged**, 2 in review · auth redirect for signed-out visitors, locale-aware i18n date formatting, a cross-client email-rendering fix; in review: an RBAC read check and a DOMPurify XSS fix |
+| [Kolibri](https://github.com/learningequality/kolibri) — Learning Equality | **2 merged**, 1 in review · fixed a crash on resources with more than one learning activity, surfaced every activity on coach lesson cards |
+| [AsyncAPI](https://github.com/asyncapi) | **2 merged** · made the Case Studies page table mobile-responsive, cleaned up every stale link in `CONTRIBUTING.md` |
+
+**18 merged pull requests** across 5 organizations, 14 more in review. [Full history →](https://github.com/search?q=author%3Anamanjain24-sudo+is%3Apr&type=pullrequests)
 
 ---
 
