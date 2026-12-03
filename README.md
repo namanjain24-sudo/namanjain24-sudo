@@ -39,6 +39,23 @@ Built full-stack features on a React and Node.js ed-tech platform used by studen
 
 ## What I'm building right now
 
+### [Boxoffice](https://github.com/namanjain24-sudo/movie-ticketing) — a seat that cannot be sold twice
+
+[namanjain24-sudo.github.io/movie-ticketing](https://namanjain24-sudo.github.io/movie-ticketing/) · [APK](https://github.com/namanjain24-sudo/movie-ticketing/releases/latest) · live API
+
+Movie and event ticketing — films at a multiplex, a stand at Wankhede — where the whole design question is what happens when two people tap the same seat at the same instant. Availability and the row lock are fused into one `SELECT … FOR UPDATE`, so there is no gap between checking a seat and taking it. Expired holds read as available on every path, which means no sweeper job is load-bearing for correctness; the chaos suite proves that by turning the sweeper off.
+
+```
+5,000 virtual users, 300 seats
+271 confirmed + 29 held  =  exactly 300   ← no oversell, no double charge
+13 SQL invariants        pass             ← the verdict is read from the database,
+ 7 chaos scenarios       pass                not from the load generator
+```
+
+Redis restarted mid-booking, Postgres connections killed in flight, a five-second payment gateway, duplicate and out-of-order webhooks, callbacks dropped entirely — every scenario leaves the data correct.
+
+`React Native (Expo)` `Node` `TypeScript` `Postgres` `Prisma` `Redis` · 345 tests, 634 on the app
+
 ### [verbatim](https://github.com/namanjain24-sudo/verbatim) — meeting intelligence for Hinglish calls
 
 Otter, Fireflies and Fathom all fall apart on Hindi–English code-switching, and independent testing has found hallucinated content in a meaningful share of AI-generated meeting summaries. verbatim takes the opposite stance: **cite-or-drop.** Every minute, decision and action item carries a timestamped citation back to the transcript — and any claim it cannot ground gets deleted rather than guessed.
