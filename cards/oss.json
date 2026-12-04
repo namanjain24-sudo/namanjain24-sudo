@@ -1,0 +1,21 @@
+{
+  "merged": 41,
+  "in_review": 10,
+  "projects": 7,
+  "orgs": [
+    "Apache",
+    "Kolibri",
+    "RUXAILAB",
+    "Jaeger",
+    "AsyncAPI",
+    "Tin"
+  ],
+  "breakdown": {
+    "Apache": 15,
+    "Kolibri": 9,
+    "RUXAILAB": 9,
+    "Jaeger": 2,
+    "AsyncAPI": 2,
+    "Tin": 1
+  }
+}

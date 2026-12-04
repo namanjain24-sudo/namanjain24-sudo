@@ -1,0 +1,68 @@
+# Keeps the open-source card honest without anyone remembering to.
+#
+# The count on that card was typed by hand once and then stopped being true.
+# It read "27 merged across 6 organizations" while the real figure was 41
+# across seven: Kolibri had gone 3 → 9 and RUXAILAB 6 → 9 since the README was
+# last edited, and Jaeger had never been listed at all. Nothing announced the
+# drift, because a hand-typed number cannot. It just quietly understated the
+# work for however long nobody looked.
+#
+# So the number is queried daily and the card rebuilt. The commit only happens
+# when a count actually changed, so this does not add a commit a day to the
+# contribution graph for the privilege of changing nothing.
+name: Refresh the cards
+
+on:
+  schedule:
+    # 06:20 UTC, just after midnight in US Pacific and before the working day
+    # in IST, so a merge overnight shows up by morning. Offset off the hour
+    # because GitHub's scheduler is busiest exactly on it.
+    - cron: '20 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  # To push the rebuilt cards back.
+  contents: write
+
+concurrency:
+  # Two refreshes racing would both try to push the same change and one would
+  # lose on a non-fast-forward. There is no reason to run more than one.
+  group: refresh-cards
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      # If the query fails, this step fails and the job goes red — which is
+      # the point. cards/oss.py leaves oss.json untouched on failure, so a bad
+      # day at the search API can never publish a blank or zeroed card.
+      - name: Ask GitHub for the counts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 cards/oss.py
+
+      - name: Rebuild the cards
+        run: python3 cards/build.py
+
+      - name: Commit, but only if something actually changed
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- cards/; then
+            echo "No change in the counts. Nothing to commit."
+            exit 0
+          fi
+          git config user.name  'namanjain24-sudo'
+          git config user.email '180642416+namanjain24-sudo@users.noreply.github.com'
+          git add cards/
+          merged=$(python3 -c "import json;print(json.load(open('cards/oss.json'))['merged'])")
+          review=$(python3 -c "import json;print(json.load(open('cards/oss.json'))['in_review'])")
+          git commit -m "Refresh the open-source card: ${merged} merged, ${review} in review"
+          git push
+          echo "Pushed: ${merged} merged, ${review} in review."

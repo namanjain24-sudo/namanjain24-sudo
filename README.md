@@ -38,7 +38,13 @@
 </tr>
 </table>
 
-<a href="https://github.com/search?q=author%3Anamanjain24-sudo+is%3Apr&type=pullrequests"><img src="https://raw.githubusercontent.com/namanjain24-sudo/namanjain24-sudo/main/cards/oss.svg" alt="Open source — 27 merged pull requests across Apache DataFusion, Apache Airflow, RUXAILAB, Kolibri, AsyncAPI and Tin, 12 more in review." width="100%"/></a>
+<!--
+  The link is the card's own query, so clicking it checks the number rather
+  than taking it on trust. No count in the alt text: it would be one more
+  hand-typed figure waiting to go stale, which is the thing this card exists
+  to stop. cards/oss.py refreshes it daily.
+-->
+<a href="https://github.com/search?q=author%3Anamanjain24-sudo+is%3Apr+is%3Amerged+is%3Apublic+-user%3Anamanjain24-sudo&type=pullrequests"><img src="https://raw.githubusercontent.com/namanjain24-sudo/namanjain24-sudo/main/cards/oss.svg" alt="Open source — merged and in-review pull requests across the public projects I contribute to, counted from the GitHub API and refreshed daily." width="100%"/></a>
 
 <img src="https://raw.githubusercontent.com/namanjain24-sudo/namanjain24-sudo/main/cards/stack.svg" alt="Stack — TypeScript, JavaScript, Python, Rust; LLMs, RAG, evals, grounding, PyTorch; React, Next.js, Vite, Tailwind; Node, Express, FastAPI, REST, queues; PostgreSQL, MongoDB, Qdrant, Pandas; Docker, GitHub Actions, Vercel, Playwright." width="100%"/>
 
