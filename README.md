@@ -35,7 +35,7 @@
   hand-typed figure waiting to go stale, which is the thing this card exists
   to stop. cards/oss.py refreshes it daily.
 -->
-<a href="https://github.com/search?q=author%3Anamanjain24-sudo+is%3Apr+is%3Amerged+is%3Apublic+-user%3Anamanjain24-sudo&type=pullrequests"><img src="https://raw.githubusercontent.com/namanjain24-sudo/namanjain24-sudo/main/cards/oss.svg" alt="Open source — merged and in-review pull requests across the public projects I contribute to, counted from the GitHub API and refreshed daily." width="100%"/></a>
+<a href="https://github.com/search?q=author%3Anamanjain24-sudo+is%3Apr+is%3Amerged+is%3Apublic+-user%3Anamanjain24-sudo&type=pullrequests"><img src="https://raw.githubusercontent.com/namanjain24-sudo/namanjain24-sudo/main/cards/oss.svg" alt="Open source — merged and in-review pull requests across the public projects I contribute to, with the language each was written in and the most recent titles. Counted from the GitHub API and refreshed daily." width="100%"/></a>
 
 <table>
 <tr>
@@ -64,7 +64,10 @@ B.Tech, Computer Science and Artificial Intelligence — Newton School of Techno
 
 ### Also
 
-[easycron](https://github.com/namanjain24-sudo/easycron) · cron that survives free-tier hosting, on npm &nbsp;—&nbsp; [Witness](https://github.com/namanjain24-sudo/witness) · bug report in, verified reproduction out &nbsp;—&nbsp; [ClipStudio](https://github.com/namanjain24-sudo/clipstudio) · a video editor that never uploads your footage &nbsp;—&nbsp; [Email SDK](https://github.com/namanjain24-sudo/Email_sdk) · circuit breakers, backoff and a dead-letter queue, made explicit
+[**easycron**](https://github.com/namanjain24-sudo/easycron) — cron that survives free-tier hosting, on npm<br/>
+[**Witness**](https://github.com/namanjain24-sudo/witness) — bug report in, verified reproduction out<br/>
+[**ClipStudio**](https://github.com/namanjain24-sudo/clipstudio) — a video editor that never uploads your footage<br/>
+[**Email SDK**](https://github.com/namanjain24-sudo/Email_sdk) — circuit breakers, backoff and a dead-letter queue, made explicit
 
 <br/>
 

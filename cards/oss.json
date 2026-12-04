@@ -40,6 +40,33 @@
       "website"
     ]
   },
+  "languages": {
+    "Jaeger": [
+      "TypeScript"
+    ],
+    "Kolibri": [
+      "Python"
+    ],
+    "RUXAILAB": [
+      "Vue"
+    ],
+    "Apache": [
+      "Rust",
+      "Python"
+    ],
+    "Tin": [
+      "Python"
+    ],
+    "AsyncAPI": [
+      "TypeScript"
+    ]
+  },
+  "pending": {
+    "Apache": 6,
+    "Flatcar": 2,
+    "Kubernetes SIGs": 1,
+    "Kubeflow": 1
+  },
   "latest": [
     {
       "repo": "jaeger-ui",

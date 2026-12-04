@@ -78,6 +78,24 @@ def owners(items: list) -> dict[str, int]:
     return counts
 
 
+def language_of(full_name: str) -> str | None:
+    """A repository's primary language, or None if it cannot be read."""
+    req = urllib.request.Request(
+        f"https://api.github.com/repos/{full_name}",
+        headers={"Accept": "application/vnd.github+json"},
+    )
+    token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
+    if token:
+        req.add_header("Authorization", f"Bearer {token}")
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r:
+            return json.load(r).get("language")
+    except Exception:
+        # One unreadable repository must not fail the whole refresh; the card
+        # simply shows no language for that org.
+        return None
+
+
 def repo_of(item: dict) -> tuple[str, str]:
     """(owner, repo) from a search result's repository_url."""
     owner, repo = item["repository_url"].split("/repos/")[1].split("/")[:2]
@@ -125,6 +143,27 @@ def collect() -> dict:
         if len(latest) == 3:
             break
 
+    # What is still open, by org. Worth its own line: the in-review work is
+    # at Kubernetes SIGs, Kubeflow and Flatcar, none of which appear in the
+    # merged breakdown, so the card was showing none of it.
+    pending: dict[str, int] = {}
+    for it in review["items"]:
+        owner = repo_of(it)[0]
+        if owner in ORGS:
+            pending[ORGS[owner]] = pending.get(ORGS[owner], 0) + 1
+    pending = dict(sorted(pending.items(), key=lambda kv: -kv[1]))
+
+    # The language each contribution was written in, from the repository's
+    # own primary language. Five of them across these projects, which is the
+    # part of the record a count of pull requests says nothing about.
+    langs: dict[str, list[str]] = {}
+    for org, names in repos.items():
+        for repo in names:
+            owner = next(o for o, d in ORGS.items() if d == org)
+            lang = language_of(f"{owner}/{repo}")
+            if lang and lang not in langs.setdefault(org, []):
+                langs[org].append(lang)
+
     return {
         "merged": merged["total_count"],
         "in_review": review["total_count"],
@@ -132,6 +171,8 @@ def collect() -> dict:
         "orgs": [name for name, _ in named],
         "breakdown": {name: n for name, n in named},
         "repos": repos,
+        "languages": langs,
+        "pending": pending,
         "latest": latest,
     }
 

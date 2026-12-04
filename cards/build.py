@@ -115,22 +115,25 @@ def oss_card() -> str:
     projects = data["projects"]
     pairs = " · ".join(f"{name} {n}" for name, n in data["breakdown"].items())
 
-    w, h = 880, 366
+    w, h = 880, 424
     rows = list(data["breakdown"].items())
     top = max(n for _, n in rows) if rows else 1
     accents = [BLUE, PURPLE, GREEN, AMBER, BLUE, PURPLE]
+    langs = data.get("languages", {})
 
     # A count says how much. A bar says how much relative to the rest, which
     # is what a reader actually wants and cannot get from six numbers in a row.
+    # The language column is the part no count carries at all: these are five
+    # different languages in other people's production code.
     bars = []
     for i, (name, n) in enumerate(rows):
         y = 104 + i * 27
         accent = accents[i % len(accents)]
-        width = max(6, round(300 * n / top))
+        width = max(6, round(240 * n / top))
         names = data.get("repos", {}).get(name, [])
         # Only worth printing when it adds something: "Kolibri → kolibri" is
-        # noise, "Jaeger → jaeger-ui" and "Apache → datafusion · airflow" are
-        # the repositories a reader would otherwise have to go and look up.
+        # noise, "Apache → datafusion · airflow" is the repositories a reader
+        # would otherwise have to go and look up.
         informative = len(names) > 1 or (
             names and names[0].lower() != name.lower().replace(" ", "")
         )
@@ -139,18 +142,25 @@ def oss_card() -> str:
             f'  <text class="s" x="30" y="{y + 11}" font-size="12.5" font-weight="600" fill="{TEXT}">{esc(name)}</text>\n'
             f'  <rect x="150" y="{y + 1}" width="{width}" height="13" rx="3" fill="{accent}" fill-opacity="0.55"/>\n'
             f'  <text class="m" x="{150 + width + 10}" y="{y + 12}" font-size="11.5" font-weight="700" fill="{accent}">{n}</text>\n'
-            f'  <text class="m" x="520" y="{y + 11}" font-size="10.5" fill="{FAINT}">{esc(repos)}</text>'
+            f'  <text class="m" x="450" y="{y + 11}" font-size="10.5" fill="{MUTED}">{esc(" · ".join(langs.get(name, [])))}</text>\n'
+            f'  <text class="m" x="600" y="{y + 11}" font-size="10.5" fill="{FAINT}">{esc(repos)}</text>'
         )
+
+    # What is still open, and where. Without this the card showed none of the
+    # in-review work, which is at Kubernetes SIGs, Kubeflow and Flatcar -
+    # three projects that appear nowhere in the merged breakdown.
+    pending = data.get("pending", {})
+    pending_line = " · ".join(f"{name} {n}" for name, n in pending.items())
 
     # The titles are the part the numbers cannot carry: they show the kind of
     # work, which in other people's repositories is mostly correctness and
     # security rather than features.
     latest = []
     for i, pr in enumerate(data.get("latest", [])):
-        y = 310 + i * 18
+        y = 364 + i * 18
         title = pr["title"]
         if len(title) > 66:
-            title = title[:65].rstrip() + "…"
+            title = title[:65].rstrip() + "\u2026"
         latest.append(
             f'  <text class="m" x="30" y="{y}" font-size="10.5" fill="{MUTED}">{esc(pr["repo"])}</text>\n'
             f'  <text class="m" x="150" y="{y}" font-size="10.5" fill="{FAINT}">{esc(title)}</text>'
@@ -165,8 +175,11 @@ def oss_card() -> str:
   <text class="m" x="808" y="52" font-size="21" font-weight="700" fill="{BLUE}" text-anchor="middle">{review}</text>
   <text class="s" x="808" y="66" font-size="9.5" fill="{FAINT}" text-anchor="middle">in review</text>
 {chr(10).join(bars)}
-  <line x1="30" y1="274" x2="850" y2="274" stroke="{BORDER}"/>
-  <text class="s" x="30" y="291" font-size="10" font-weight="700" fill="{FAINT}" letter-spacing="0.7">RECENTLY MERGED</text>
+  <line x1="30" y1="276" x2="850" y2="276" stroke="{BORDER}"/>
+  <text class="s" x="30" y="300" font-size="10" font-weight="700" fill="{FAINT}" letter-spacing="0.7">IN REVIEW</text>
+  <text class="m" x="150" y="300" font-size="11" fill="{BLUE}">{esc(pending_line)}</text>
+  <line x1="30" y1="318" x2="850" y2="318" stroke="{BORDER}"/>
+  <text class="s" x="30" y="340" font-size="10" font-weight="700" fill="{FAINT}" letter-spacing="0.7">RECENTLY MERGED</text>
 {chr(10).join(latest)}"""
     label = (
         f"Open source: {merged} merged pull requests across {projects} public projects, "
