@@ -115,17 +115,63 @@ def oss_card() -> str:
     projects = data["projects"]
     pairs = " · ".join(f"{name} {n}" for name, n in data["breakdown"].items())
 
-    w, h = 880, 96
-    body = f"""  <text class="s" x="30" y="38" font-size="15" font-weight="700" fill="{TEXT}">Open source</text>
-  <text class="s" x="134" y="38" font-size="11.5" fill="{FAINT}">across {projects} public projects</text>
-  <text class="m" x="30" y="68" font-size="12" fill="{MUTED}">{esc(pairs)}</text>
-  <rect x="690" y="24" width="76" height="30" rx="8" fill="{GREEN}" fill-opacity="0.10" stroke="{GREEN}" stroke-opacity="0.28"/>
-  <text class="m" x="728" y="43" font-size="13" font-weight="700" fill="{GREEN}" text-anchor="middle">{merged}</text>
-  <text class="s" x="728" y="70" font-size="10.5" fill="{FAINT}" text-anchor="middle">merged</text>
-  <rect x="778" y="24" width="76" height="30" rx="8" fill="{BLUE}" fill-opacity="0.10" stroke="{BLUE}" stroke-opacity="0.28"/>
-  <text class="m" x="816" y="43" font-size="13" font-weight="700" fill="{BLUE}" text-anchor="middle">{review}</text>
-  <text class="s" x="816" y="70" font-size="10.5" fill="{FAINT}" text-anchor="middle">in review</text>"""
-    label = f"Open source: {merged} merged pull requests across {projects} public projects, {review} in review — {pairs}"
+    w, h = 880, 366
+    rows = list(data["breakdown"].items())
+    top = max(n for _, n in rows) if rows else 1
+    accents = [BLUE, PURPLE, GREEN, AMBER, BLUE, PURPLE]
+
+    # A count says how much. A bar says how much relative to the rest, which
+    # is what a reader actually wants and cannot get from six numbers in a row.
+    bars = []
+    for i, (name, n) in enumerate(rows):
+        y = 104 + i * 27
+        accent = accents[i % len(accents)]
+        width = max(6, round(300 * n / top))
+        names = data.get("repos", {}).get(name, [])
+        # Only worth printing when it adds something: "Kolibri → kolibri" is
+        # noise, "Jaeger → jaeger-ui" and "Apache → datafusion · airflow" are
+        # the repositories a reader would otherwise have to go and look up.
+        informative = len(names) > 1 or (
+            names and names[0].lower() != name.lower().replace(" ", "")
+        )
+        repos = " · ".join(names) if informative else ""
+        bars.append(
+            f'  <text class="s" x="30" y="{y + 11}" font-size="12.5" font-weight="600" fill="{TEXT}">{esc(name)}</text>\n'
+            f'  <rect x="150" y="{y + 1}" width="{width}" height="13" rx="3" fill="{accent}" fill-opacity="0.55"/>\n'
+            f'  <text class="m" x="{150 + width + 10}" y="{y + 12}" font-size="11.5" font-weight="700" fill="{accent}">{n}</text>\n'
+            f'  <text class="m" x="520" y="{y + 11}" font-size="10.5" fill="{FAINT}">{esc(repos)}</text>'
+        )
+
+    # The titles are the part the numbers cannot carry: they show the kind of
+    # work, which in other people's repositories is mostly correctness and
+    # security rather than features.
+    latest = []
+    for i, pr in enumerate(data.get("latest", [])):
+        y = 310 + i * 18
+        title = pr["title"]
+        if len(title) > 66:
+            title = title[:65].rstrip() + "…"
+        latest.append(
+            f'  <text class="m" x="30" y="{y}" font-size="10.5" fill="{MUTED}">{esc(pr["repo"])}</text>\n'
+            f'  <text class="m" x="150" y="{y}" font-size="10.5" fill="{FAINT}">{esc(title)}</text>'
+        )
+
+    body = f"""  <text class="s" x="30" y="40" font-size="17" font-weight="700" fill="{TEXT}">Open source</text>
+  <text class="s" x="30" y="62" font-size="12" fill="{MUTED}">Merged into other people's repositories — {projects} public projects.</text>
+  <rect x="648" y="26" width="104" height="46" rx="10" fill="{GREEN}" fill-opacity="0.10" stroke="{GREEN}" stroke-opacity="0.30"/>
+  <text class="m" x="700" y="52" font-size="21" font-weight="700" fill="{GREEN}" text-anchor="middle">{merged}</text>
+  <text class="s" x="700" y="66" font-size="9.5" fill="{FAINT}" text-anchor="middle">merged</text>
+  <rect x="766" y="26" width="84" height="46" rx="10" fill="{BLUE}" fill-opacity="0.10" stroke="{BLUE}" stroke-opacity="0.30"/>
+  <text class="m" x="808" y="52" font-size="21" font-weight="700" fill="{BLUE}" text-anchor="middle">{review}</text>
+  <text class="s" x="808" y="66" font-size="9.5" fill="{FAINT}" text-anchor="middle">in review</text>
+{chr(10).join(bars)}
+  <line x1="30" y1="274" x2="850" y2="274" stroke="{BORDER}"/>
+  <text class="s" x="30" y="291" font-size="10" font-weight="700" fill="{FAINT}" letter-spacing="0.7">RECENTLY MERGED</text>
+{chr(10).join(latest)}"""
+    label = (
+        f"Open source: {merged} merged pull requests across {projects} public projects, "
+        f"{review} in review — {pairs}"
+    )
     return shell(w, h, label, body)
 
 

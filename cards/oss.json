@@ -17,5 +17,44 @@
     "Jaeger": 2,
     "AsyncAPI": 2,
     "Tin": 1
-  }
+  },
+  "repos": {
+    "Jaeger": [
+      "jaeger-ui"
+    ],
+    "Kolibri": [
+      "kolibri"
+    ],
+    "RUXAILAB": [
+      "RUXAILAB"
+    ],
+    "Apache": [
+      "datafusion",
+      "airflow"
+    ],
+    "Tin": [
+      "tin"
+    ],
+    "AsyncAPI": [
+      ".github",
+      "website"
+    ]
+  },
+  "latest": [
+    {
+      "repo": "jaeger-ui",
+      "title": "fix(date): never render a duration unit at its own base",
+      "url": "https://github.com/jaegertracing/jaeger-ui/pull/4785"
+    },
+    {
+      "repo": "RUXAILAB",
+      "title": "fix(functions): never sweep a call somebody is still connected to",
+      "url": "https://github.com/ruxailab/RUXAILAB/pull/2521"
+    },
+    {
+      "repo": "kolibri",
+      "title": "Prefetch the dataset the restore gate reads, and cover the role filter",
+      "url": "https://github.com/learningequality/kolibri/pull/15724"
+    }
+  ]
 }

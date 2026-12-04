@@ -78,15 +78,52 @@ def owners(items: list) -> dict[str, int]:
     return counts
 
 
+def repo_of(item: dict) -> tuple[str, str]:
+    """(owner, repo) from a search result's repository_url."""
+    owner, repo = item["repository_url"].split("/repos/")[1].split("/")[:2]
+    return owner.lower(), repo
+
+
 def collect() -> dict:
     base = f"author:{USER} is:pr is:public -user:{USER}"
     merged = search(f"{base} is:merged")
     review = search(f"{base} is:open")
 
     by_owner = owners(merged["items"])
+
+    # Which repositories sit under each named org, so the card can say
+    # "Apache 15" and still show that it means datafusion and airflow.
+    repos: dict[str, list[str]] = {}
+    for it in merged["items"]:
+        owner, repo = repo_of(it)
+        if owner in ORGS:
+            names = repos.setdefault(ORGS[owner], [])
+            if repo not in names:
+                names.append(repo)
+
     named = [
         (ORGS[o], n) for o, n in sorted(by_owner.items(), key=lambda kv: -kv[1]) if o in ORGS
     ]
+
+    # The titles are the part a count cannot carry. "41 merged" says how
+    # much; "require ownership to update a user document" says what kind.
+    # Sorted by merge time so the card shows the most recent work.
+    recent = sorted(
+        (it for it in merged["items"] if repo_of(it)[0] in ORGS),
+        key=lambda it: it.get("closed_at") or "",
+        reverse=True,
+    )
+    # One per repository: three lines from the same repo says less about the
+    # spread of the work than three lines from three.
+    latest, seen = [], set()
+    for it in recent:
+        repo = repo_of(it)[1]
+        if repo in seen:
+            continue
+        seen.add(repo)
+        latest.append({"repo": repo, "title": it["title"], "url": it["html_url"]})
+        if len(latest) == 3:
+            break
 
     return {
         "merged": merged["total_count"],
@@ -94,6 +131,8 @@ def collect() -> dict:
         "projects": len(by_owner),
         "orgs": [name for name, _ in named],
         "breakdown": {name: n for name, n in named},
+        "repos": repos,
+        "latest": latest,
     }
 
 

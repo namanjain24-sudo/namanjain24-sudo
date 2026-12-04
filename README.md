@@ -2,9 +2,15 @@
   ─────────────────────────────────────────────────────────────
   Naman Jain — GitHub profile README
 
-  The cards are generated: edit cards/build.py and run it. Numbers
-  live in that file, in one list, so a claim is changed in one place
-  and never drifts between the card and the prose.
+  The cards are generated. Project numbers live in one list in
+  cards/build.py; the open-source counts are queried from GitHub by
+  cards/oss.py and refreshed daily by .github/workflows/cards.yml. So
+  a claim is changed in one place, and the one that moves on its own
+  moves on its own.
+
+  Open source sits above the projects deliberately. A personal project
+  is a claim its author grades. A merged pull request is somebody
+  else's maintainer saying yes.
 
   Every number here is checkable in the repo it points at. Please
   keep it that way.
@@ -23,6 +29,14 @@
 
 <p align="center"><sub>Most of what I build is a verification layer wrapped around an LLM, plus the benchmark that proves it works.</sub></p>
 
+<!--
+  The link is the card's own query, so clicking it checks the number rather
+  than taking it on trust. No count in the alt text: it would be one more
+  hand-typed figure waiting to go stale, which is the thing this card exists
+  to stop. cards/oss.py refreshes it daily.
+-->
+<a href="https://github.com/search?q=author%3Anamanjain24-sudo+is%3Apr+is%3Amerged+is%3Apublic+-user%3Anamanjain24-sudo&type=pullrequests"><img src="https://raw.githubusercontent.com/namanjain24-sudo/namanjain24-sudo/main/cards/oss.svg" alt="Open source — merged and in-review pull requests across the public projects I contribute to, counted from the GitHub API and refreshed daily." width="100%"/></a>
+
 <table>
 <tr>
 <td width="50%"><a href="https://github.com/namanjain24-sudo/movie-ticketing"><img src="https://raw.githubusercontent.com/namanjain24-sudo/namanjain24-sudo/main/cards/boxoffice.svg" alt="Boxoffice — ticketing where two taps on one seat cannot both win. 5,000 users, 300 of 300 seats, 0 oversells." width="100%"/></a></td>
@@ -37,14 +51,6 @@
 <td width="50%"><a href="https://github.com/namanjain24-sudo/nova"><img src="https://raw.githubusercontent.com/namanjain24-sudo/namanjain24-sudo/main/cards/nova.svg" alt="Nova — a visual builder that exports real code, not a demo. 46 blocks, 24 templates, MIT." width="100%"/></a></td>
 </tr>
 </table>
-
-<!--
-  The link is the card's own query, so clicking it checks the number rather
-  than taking it on trust. No count in the alt text: it would be one more
-  hand-typed figure waiting to go stale, which is the thing this card exists
-  to stop. cards/oss.py refreshes it daily.
--->
-<a href="https://github.com/search?q=author%3Anamanjain24-sudo+is%3Apr+is%3Amerged+is%3Apublic+-user%3Anamanjain24-sudo&type=pullrequests"><img src="https://raw.githubusercontent.com/namanjain24-sudo/namanjain24-sudo/main/cards/oss.svg" alt="Open source — merged and in-review pull requests across the public projects I contribute to, counted from the GitHub API and refreshed daily." width="100%"/></a>
 
 <img src="https://raw.githubusercontent.com/namanjain24-sudo/namanjain24-sudo/main/cards/stack.svg" alt="Stack — TypeScript, JavaScript, Python, Rust; LLMs, RAG, evals, grounding, PyTorch; React, Next.js, Vite, Tailwind; Node, Express, FastAPI, REST, queues; PostgreSQL, MongoDB, Qdrant, Pandas; Docker, GitHub Actions, Vercel, Playwright." width="100%"/>
 
