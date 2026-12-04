@@ -62,4 +62,11 @@ B.Tech, Computer Science and Artificial Intelligence — Newton School of Techno
 
 <br/>
 
-<div align="center"><sub><b>Open to internships and to collaborating on open source.</b><br/><a href="mailto:namanjainpy@gmail.com">namanjainpy@gmail.com</a></sub></div>
+<!--
+  The name is spelled out here as text on purpose. Everywhere else on this
+  page it only exists inside cards/hero.svg, and text drawn inside an SVG that
+  is loaded through <img> is a picture as far as a search engine is concerned.
+  So "Naman Jain" appeared nowhere indexable on his own profile. One word in
+  the footer fixes that honestly, without a line of keyword padding.
+-->
+<div align="center"><sub><b>Naman Jain</b> — open to internships and to collaborating on open source.<br/><a href="mailto:namanjainpy@gmail.com">namanjainpy@gmail.com</a> · <a href="https://naman-potfolio.vercel.app/">Portfolio</a> · <a href="https://www.linkedin.com/in/naman-jain-067601323/">LinkedIn</a></sub></div>
