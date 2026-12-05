@@ -64,9 +64,43 @@ STACK = [
 ]
 
 
+# label, accent, output filename. These replace the shields.io badge row.
+# Those badges were the one element on the page not in this palette — square
+# corners, vendor logos, saturated colour — sitting directly between the hero
+# and the open-source card, which are both in this one. A reader does not
+# articulate "those are from a different design system", they just register
+# that the page is slightly less considered than it looked.
+LINKS = [
+    ("Portfolio", BLUE, "link-portfolio"),
+    ("Résumé", AMBER, "link-resume"),
+    ("LinkedIn", PURPLE, "link-linkedin"),
+    ("Email", GREEN, "link-email"),
+    ("easycron-cli · npm", BLUE, "link-npm"),
+]
+
 
 def esc(s: str) -> str:
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def link_pill(label: str, accent: str) -> str:
+    """One pill in the links row, sized to its text."""
+    # 7px per character is close enough for this type at this size, and the
+    # label is centred, so a pixel either way never shows.
+    w = max(78, len(label) * 7 + 34)
+    h = 34
+    body = (
+        f'  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="{(h - 1) / 2}" '
+        f'fill="{accent}" fill-opacity="0.10" stroke="{accent}" stroke-opacity="0.32"/>\n'
+        f'  <text class="s" x="{w / 2}" y="{h / 2 + 4.5}" font-size="12.5" font-weight="600" '
+        f'fill="{accent}" text-anchor="middle">{esc(label)}</text>'
+    )
+    # No card shell here: a pill is the shape, not a panel on a panel.
+    return (
+        f'<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" '
+        f'xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{esc(label)}">\n'
+        f'  <defs><style>{FONTS}</style></defs>\n{body}\n</svg>\n'
+    )
 
 
 def shell(w: int, h: int, label: str, body: str) -> str:
@@ -212,6 +246,9 @@ def main() -> None:
     (OUT / "oss.svg").write_text(oss_card())
     (OUT / "stack.svg").write_text(stack_card())
     written += ["oss.svg", "stack.svg"]
+    for label, accent, name in LINKS:
+        (OUT / f"{name}.svg").write_text(link_pill(label, accent))
+        written.append(f"{name}.svg")
     print(f"wrote {len(written)} cards: {', '.join(written)}")
 
 
