@@ -46,7 +46,7 @@
   <text class="m" x="600" y="250" font-size="10.5" fill="#6e7681"></text>
   <line x1="30" y1="276" x2="850" y2="276" stroke="#30363d"/>
   <text class="s" x="30" y="300" font-size="10" font-weight="700" fill="#6e7681" letter-spacing="0.7">IN REVIEW</text>
-  <text class="m" x="150" y="300" font-size="11" fill="#58a6ff">Apache 6 · Jaeger 2 · Flatcar 2 · Kubernetes SIGs 1 · Kubeflow 1</text>
+  <text class="m" x="150" y="300" font-size="11" fill="#58a6ff">Apache 5 · Jaeger 2 · Flatcar 2 · Kubernetes SIGs 1 · Kubeflow 1</text>
   <line x1="30" y1="318" x2="850" y2="318" stroke="#30363d"/>
   <text class="s" x="30" y="340" font-size="10" font-weight="700" fill="#6e7681" letter-spacing="0.7">RECENTLY MERGED</text>
   <text class="m" x="30" y="364" font-size="10.5" fill="#8b949e">jaeger-ui</text>

@@ -62,7 +62,7 @@
     ]
   },
   "pending": {
-    "Apache": 6,
+    "Apache": 5,
     "Jaeger": 2,
     "Flatcar": 2,
     "Kubernetes SIGs": 1,
