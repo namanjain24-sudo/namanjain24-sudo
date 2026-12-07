@@ -1,13 +1,14 @@
 {
-  "merged": 41,
+  "merged": 42,
   "in_review": 12,
-  "projects": 7,
+  "projects": 8,
   "orgs": [
     "Apache",
     "Kolibri",
     "RUXAILAB",
     "Jaeger",
     "AsyncAPI",
+    "Kubeflow",
     "Tin"
   ],
   "breakdown": {
@@ -16,6 +17,7 @@
     "RUXAILAB": 9,
     "Jaeger": 2,
     "AsyncAPI": 2,
+    "Kubeflow": 1,
     "Tin": 1
   },
   "repos": {
@@ -27,6 +29,9 @@
     ],
     "RUXAILAB": [
       "RUXAILAB"
+    ],
+    "Kubeflow": [
+      "sdk"
     ],
     "Apache": [
       "datafusion",
@@ -50,6 +55,9 @@
     "RUXAILAB": [
       "Vue"
     ],
+    "Kubeflow": [
+      "Python"
+    ],
     "Apache": [
       "Rust",
       "Python"
@@ -65,10 +73,14 @@
     "Apache": 5,
     "Jaeger": 2,
     "Flatcar": 2,
-    "Kubernetes SIGs": 1,
-    "Kubeflow": 1
+    "Kubernetes SIGs": 1
   },
   "latest": [
+    {
+      "repo": "sdk",
+      "title": "fix(spark): resolve decimal memory units to MiB for Spark",
+      "url": "https://github.com/kubeflow/sdk/pull/897"
+    },
     {
       "repo": "jaeger-ui",
       "title": "fix(date): never render a duration unit at its own base",
@@ -78,11 +90,6 @@
       "repo": "RUXAILAB",
       "title": "fix(functions): never sweep a call somebody is still connected to",
       "url": "https://github.com/ruxailab/RUXAILAB/pull/2521"
-    },
-    {
-      "repo": "kolibri",
-      "title": "Prefetch the dataset the restore gate reads, and cover the role filter",
-      "url": "https://github.com/learningequality/kolibri/pull/15724"
     }
   ]
 }
