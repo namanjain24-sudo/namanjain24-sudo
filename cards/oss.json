@@ -1,6 +1,6 @@
 {
   "merged": 42,
-  "in_review": 12,
+  "in_review": 13,
   "projects": 8,
   "orgs": [
     "Apache",
@@ -73,6 +73,7 @@
     "Apache": 5,
     "Jaeger": 2,
     "Flatcar": 2,
+    "Kubeflow": 1,
     "Kubernetes SIGs": 1
   },
   "latest": [
