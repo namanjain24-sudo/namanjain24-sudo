@@ -1,24 +1,24 @@
 {
-  "merged": 44,
-  "in_review": 13,
+  "merged": 48,
+  "in_review": 9,
   "projects": 10,
   "orgs": [
     "Apache",
     "Kolibri",
     "RUXAILAB",
     "Jaeger",
-    "AsyncAPI",
     "Flatcar",
+    "AsyncAPI",
     "Kubeflow",
     "Tin"
   ],
   "breakdown": {
-    "Apache": 15,
+    "Apache": 18,
     "Kolibri": 9,
     "RUXAILAB": 9,
     "Jaeger": 2,
+    "Flatcar": 2,
     "AsyncAPI": 2,
-    "Flatcar": 1,
     "Kubeflow": 1,
     "Tin": 1
   },
@@ -35,12 +35,12 @@
     "Flatcar": [
       "nebraska"
     ],
+    "Apache": [
+      "airflow",
+      "datafusion"
+    ],
     "Kubeflow": [
       "sdk"
-    ],
-    "Apache": [
-      "datafusion",
-      "airflow"
     ],
     "Tin": [
       "tin"
@@ -63,11 +63,11 @@
     "Flatcar": [
       "Go"
     ],
-    "Kubeflow": [
-      "Python"
-    ],
     "Apache": [
-      "Rust",
+      "Python",
+      "Rust"
+    ],
+    "Kubeflow": [
       "Python"
     ],
     "Tin": [
@@ -78,27 +78,26 @@
     ]
   },
   "pending": {
-    "Apache": 5,
     "Jaeger": 3,
+    "Apache": 2,
     "Kubeflow": 1,
-    "Kubernetes SIGs": 1,
-    "Flatcar": 1
+    "Kubernetes SIGs": 1
   },
   "latest": [
     {
+      "repo": "airflow",
+      "title": "Record rendered template fields for start-from-trigger tasks",
+      "url": "https://github.com/apache/airflow/pull/75423"
+    },
+    {
       "repo": "nebraska",
-      "title": "frontend: default the period for the instance count request",
-      "url": "https://github.com/flatcar/nebraska/pull/1670"
+      "title": "backend: validate the duration query parameter against its allowed va\u2026",
+      "url": "https://github.com/flatcar/nebraska/pull/1677"
     },
     {
       "repo": "sdk",
       "title": "fix(spark): resolve decimal memory units to MiB for Spark",
       "url": "https://github.com/kubeflow/sdk/pull/897"
-    },
-    {
-      "repo": "jaeger-ui",
-      "title": "fix(date): never render a duration unit at its own base",
-      "url": "https://github.com/jaegertracing/jaeger-ui/pull/4785"
     }
   ]
 }
