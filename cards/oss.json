@@ -1,6 +1,6 @@
 {
-  "merged": 48,
-  "in_review": 10,
+  "merged": 50,
+  "in_review": 6,
   "projects": 10,
   "orgs": [
     "Apache",
@@ -13,16 +13,20 @@
     "Tin"
   ],
   "breakdown": {
-    "Apache": 18,
+    "Apache": 19,
     "Kolibri": 9,
     "RUXAILAB": 9,
-    "Jaeger": 2,
+    "Jaeger": 3,
     "Flatcar": 2,
     "AsyncAPI": 2,
     "Kubeflow": 1,
     "Tin": 1
   },
   "repos": {
+    "Apache": [
+      "airflow",
+      "datafusion"
+    ],
     "Jaeger": [
       "jaeger-ui"
     ],
@@ -34,10 +38,6 @@
     ],
     "Flatcar": [
       "nebraska"
-    ],
-    "Apache": [
-      "airflow",
-      "datafusion"
     ],
     "Kubeflow": [
       "sdk"
@@ -51,6 +51,10 @@
     ]
   },
   "languages": {
+    "Apache": [
+      "Python",
+      "Rust"
+    ],
     "Jaeger": [
       "TypeScript"
     ],
@@ -63,10 +67,6 @@
     "Flatcar": [
       "Go"
     ],
-    "Apache": [
-      "Python",
-      "Rust"
-    ],
     "Kubeflow": [
       "Python"
     ],
@@ -78,26 +78,26 @@
     ]
   },
   "pending": {
-    "Apache": 3,
-    "Jaeger": 3,
     "Kubeflow": 1,
-    "Kubernetes SIGs": 1
+    "Jaeger": 1,
+    "Kubernetes SIGs": 1,
+    "Apache": 1
   },
   "latest": [
     {
+      "repo": "jaeger-ui",
+      "title": "fix(search): Keep a span param getUrl is given",
+      "url": "https://github.com/jaegertracing/jaeger-ui/pull/4928"
+    },
+    {
       "repo": "airflow",
-      "title": "Record rendered template fields for start-from-trigger tasks",
-      "url": "https://github.com/apache/airflow/pull/75423"
+      "title": "Send trigger asset events through the configured asset manager",
+      "url": "https://github.com/apache/airflow/pull/79656"
     },
     {
       "repo": "nebraska",
       "title": "backend: validate the duration query parameter against its allowed va\u2026",
       "url": "https://github.com/flatcar/nebraska/pull/1677"
-    },
-    {
-      "repo": "sdk",
-      "title": "fix(spark): resolve decimal memory units to MiB for Spark",
-      "url": "https://github.com/kubeflow/sdk/pull/897"
     }
   ]
 }
