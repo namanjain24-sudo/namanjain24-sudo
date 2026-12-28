@@ -1,6 +1,6 @@
 {
   "merged": 50,
-  "in_review": 8,
+  "in_review": 9,
   "projects": 10,
   "orgs": [
     "Apache",
@@ -78,7 +78,7 @@
     ]
   },
   "pending": {
-    "Apache": 2,
+    "Apache": 3,
     "Kolibri": 1,
     "Kubeflow": 1,
     "Jaeger": 1,
