@@ -1,6 +1,6 @@
 {
-  "merged": 50,
-  "in_review": 9,
+  "merged": 51,
+  "in_review": 8,
   "projects": 10,
   "orgs": [
     "Apache",
@@ -14,7 +14,7 @@
   ],
   "breakdown": {
     "Apache": 19,
-    "Kolibri": 9,
+    "Kolibri": 10,
     "RUXAILAB": 9,
     "Jaeger": 3,
     "Flatcar": 2,
@@ -23,15 +23,15 @@
     "Tin": 1
   },
   "repos": {
+    "Kolibri": [
+      "kolibri"
+    ],
     "Apache": [
       "airflow",
       "datafusion"
     ],
     "Jaeger": [
       "jaeger-ui"
-    ],
-    "Kolibri": [
-      "kolibri"
     ],
     "RUXAILAB": [
       "RUXAILAB"
@@ -51,15 +51,15 @@
     ]
   },
   "languages": {
+    "Kolibri": [
+      "Python"
+    ],
     "Apache": [
       "Python",
       "Rust"
     ],
     "Jaeger": [
       "TypeScript"
-    ],
-    "Kolibri": [
-      "Python"
     ],
     "RUXAILAB": [
       "Vue"
@@ -79,12 +79,16 @@
   },
   "pending": {
     "Apache": 3,
-    "Kolibri": 1,
     "Kubeflow": 1,
     "Jaeger": 1,
     "Kubernetes SIGs": 1
   },
   "latest": [
+    {
+      "repo": "kolibri",
+      "title": "Remove the unused remoteresourceimport task",
+      "url": "https://github.com/learningequality/kolibri/pull/16481"
+    },
     {
       "repo": "jaeger-ui",
       "title": "fix(search): Keep a span param getUrl is given",
@@ -94,11 +98,6 @@
       "repo": "airflow",
       "title": "Send trigger asset events through the configured asset manager",
       "url": "https://github.com/apache/airflow/pull/79656"
-    },
-    {
-      "repo": "nebraska",
-      "title": "backend: validate the duration query parameter against its allowed va\u2026",
-      "url": "https://github.com/flatcar/nebraska/pull/1677"
     }
   ]
 }
